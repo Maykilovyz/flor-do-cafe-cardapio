@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flor do Café · Cardápio</title>
+<meta name="description" content="Cardápio digital da Flor do Café: pães, cuscuz, tapiocas, crepiocas e bebidas.">
+<meta name="theme-color" content="#42240c">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  /* Cores tiradas da logo */
+  :root{
+    --espresso:#2a0c00;   /* contorno e letras da logo */
+    --torra:#42240c;      /* fundo marrom da logo */
+    --torra-2:#4e240c;
+    --creme:#fce4cc;      /* miolo do círculo */
+    --creme-claro:#fcead2;
+    --dourado:#f8ae43;    /* anel dourado */
+    --texto-suave:#6b4a33;
+    --linha:#e9c9a6;
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--creme);color:var(--espresso);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+  body.carregando{overflow:hidden}
+  img{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--dourado);outline-offset:3px;border-radius:6px}
+
+  /* ---------- Tela de carregamento ---------- */
+  .loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 45%, var(--torra-2) 0%, var(--torra) 45%, var(--espresso) 100%);
+    transition:opacity .6s ease, visibility .6s;}
+  .loader.sai{opacity:0;visibility:hidden}
+  .loader__marca{position:relative;width:min(62vw,260px);aspect-ratio:1}
+  .loader__marca img{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;
+    opacity:0;transform:scale(.92);animation:surge .9s .15s cubic-bezier(.2,.7,.2,1) forwards;
+    box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .loader__anel{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .loader__anel circle{fill:none;stroke:var(--dourado);stroke-width:2.2;stroke-linecap:round;
+    stroke-dasharray:302;stroke-dashoffset:302;animation:anel 1.5s .25s cubic-bezier(.6,0,.2,1) forwards}
+  .loader__texto{position:absolute;left:0;right:0;bottom:calc(50% - min(31vw,130px) - 56px);text-align:center;
+    font:italic 500 1rem/1 var(--serif);color:var(--creme);opacity:0;animation:aparece .6s .9s forwards;letter-spacing:.02em}
+  @keyframes surge{to{opacity:1;transform:none}}
+  @keyframes anel{to{stroke-dashoffset:0}}
+  @keyframes aparece{to{opacity:.8}}
+
+  /* ---------- Topo ---------- */
+  .topo{background:var(--torra);color:var(--creme);text-align:center;padding:28px 16px 0;position:relative}
+  .topo::after{content:"";display:block;height:72px}
+  .topo__logo{position:absolute;left:50%;bottom:-64px;transform:translateX(-50%);width:136px;height:136px;border-radius:50%;
+    box-shadow:0 0 0 5px var(--creme), 0 12px 28px rgba(42,12,0,.25)}
+  .topo h1{font:italic 600 clamp(1.9rem,7vw,2.4rem)/1.05 var(--serif);letter-spacing:-.01em}
+  .topo p{margin-top:6px;color:#e8cfb3;font-size:.95rem}
+  .intro{text-align:center;padding:84px 16px 8px;color:var(--texto-suave);font-size:.95rem}
+
+  /* ---------- Navegação por categorias ---------- */
+  .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb, var(--creme) 92%, transparent);
+    backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linha)}
+  .nav ul{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;max-width:680px;margin:0 auto;scroll-padding-inline:16px}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav a{display:block;white-space:nowrap;padding:8px 15px;border-radius:999px;text-decoration:none;
+    color:var(--espresso);font-weight:500;font-size:.92rem;border:1.5px solid var(--linha);background:var(--creme-claro);
+    transition:background .2s, border-color .2s, color .2s}
+  .nav a[aria-current="true"]{background:var(--espresso);border-color:var(--espresso);color:var(--creme)}
+
+  /* ---------- Cardápio ---------- */
+  main{max-width:680px;margin:0 auto;padding:8px 16px 40px}
+  section{padding-top:28px;scroll-margin-top:64px}
+  .sec__cab{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec__cab h2{font:italic 600 1.7rem/1.15 var(--serif);letter-spacing:-.01em}
+  .sec__cab::after{content:"";flex:1;height:2px;background:var(--dourado);border-radius:2px;transform:translateY(-6px)}
+
+  .itens{list-style:none}
+  .item{padding:14px 0;border-bottom:1px dashed var(--linha)}
+  .item:last-child{border-bottom:0}
+  .item__linha{display:flex;align-items:baseline;gap:8px}
+  .item__nome{font-weight:600;font-size:1.02rem;line-height:1.3}
+  .item__pontos{flex:1;min-width:16px;border-bottom:2px dotted #c9a27e;transform:translateY(-5px)}
+  .item__preco{font:600 1.05rem/1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .item__preco small{font:500 .75rem var(--sans);color:var(--texto-suave);margin-right:2px}
+  .item__desc{margin-top:4px;color:var(--texto-suave);font-size:.92rem;max-width:52ch}
+  .escolha{margin-top:8px;font-size:.82rem;color:var(--texto-suave)}
+  .escolha b{font-weight:600;color:var(--espresso)}
+  .opcoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;list-style:none}
+  .opcoes li{font-size:.82rem;padding:3px 10px;border-radius:999px;background:var(--creme-claro);border:1px solid var(--linha)}
+  .tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font:500 .72rem/1.6 var(--sans);
+    background:#f9d9a6;color:var(--espresso);vertical-align:2px}
+
+  .aviso{margin-top:18px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;
+    background:var(--torra);color:var(--creme)}
+  .aviso svg{flex:none}
+  .aviso strong{display:block;font:italic 600 1.05rem/1.2 var(--serif);color:var(--dourado)}
+  .aviso span{font-size:.9rem;color:#ecd6bd}
+
+  footer{background:var(--torra);color:#e8cfb3;text-align:center;padding:32px 16px calc(32px + env(safe-area-inset-bottom));font-size:.9rem}
+  footer img{width:64px;height:64px;border-radius:50%;margin:0 auto 10px}
+  footer p + p{margin-top:2px;opacity:.75;font-size:.8rem}
+
+  @media (min-width:720px){
+    .topo{padding-top:40px}
+    .item__nome{font-size:1.06rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .loader__marca img,.loader__anel circle,.loader__texto{animation:none;opacity:1;transform:none;stroke-dashoffset:0}
+    .loader{transition:opacity .2s}
+  }
+</style>
+</head>
+<body class="carregando">
+
+<div class="loader" id="loader" role="status" aria-label="Carregando cardápio">
+  <div class="loader__marca">
+    <svg class="loader__anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg>
+    <img src="assets/logo.webp" alt="" width="640" height="640">
+  </div>
+  <p class="loader__texto">Passando o café…</p>
+</div>
+
+<header class="topo">
+  <h1>Flor do Café</h1>
+  <p>Cardápio</p>
+  <img class="topo__logo" src="assets/logo.webp" alt="Logo da Flor do Café" width="640" height="640">
+</header>
+<p class="intro">Escolha seu pedido e chame a gente no balcão.</p>
+
+<nav class="nav" aria-label="Categorias do cardápio">
+  <ul id="nav"></ul>
+</nav>
+
+<main id="cardapio"></main>
+
+<footer>
+  <img src="assets/logo.webp" alt="" width="64" height="64" loading="lazy">
+  <p>Flor do Café</p>
+  <p>Preços em reais. Podem mudar sem aviso.</p>
+</footer>
+
+<script>
+const CARDAPIO = [
+  { id:"paes", nome:"Pães", itens:[
+    { n:"Pão com manteiga", p:4.5 },
+    { n:"Pão com mussarela", p:6 },
+    { n:"Pão com ovo", p:6 },
+    { n:"Pão misto", p:8, escolha:2, opcoes:["Manteiga","Mussarela","Presunto","Ovo"] },
+    { n:"Pão tudão", p:10, d:"Manteiga, mussarela, presunto e ovo." },
+    { n:"Pão com queijo cuia", p:9 },
+    { n:"Pão com peito de peru e queijo cuia", p:12 },
+    { n:"Pão com queijo cuia e salame", p:12 },
+    { n:"Pão com salame e mussarela", p:11 },
+    { n:"Pão com peito de peru e mussarela", p:11 },
+  ]},
+  { id:"cuscuz", nome:"Cuscuz", itens:[
+    { n:"Cuscuz doce", p:12, d:"Com leite de coco.", lactose:true },
+    { n:"Cuscuz salgado", p:12, escolha:1, opcoes:["Mussarela","Ovo","Calabresa","Charque","Bacon"] },
+    { n:"Cuscuz misto", p:14, escolha:2, opcoes:["Mussarela","Ovo","Calabresa","Charque","Bacon"] },
+    { n:"Cuscuz tudão", p:16, escolha:3, opcoes:["Mussarela","Ovo","Calabresa","Charque","Bacon"] },
+  ]},
+  { id:"tapiocas", nome:"Tapiocas", itens:[
+    { n:"Tapioca com manteiga", p:6 },
+    { n:"Tapioca molhada", p:10, d:"Leite de coco, leite condensado e coco ralado.", lactose:true },
+    { n:"Tapioca salgada", p:9, escolha:1, opcoes:["Mussarela","Presunto","Ovo"] },
+    { n:"Tapioca mista", p:12, escolha:2, opcoes:["Mussarela","Presunto","Ovo"] },
+    { n:"Tapioca tudão", p:14, d:"Mussarela, presunto e ovo." },
+  ]},
+  { id:"gourmet", nome:"Tapiocas gourmet", curto:"Gourmet", itens:[
+    { n:"Tapioca com charque", p:14 },
+    { n:"Tapioca com charque e mussarela", p:16 },
+    { n:"Tapioca com charque, mussarela e ovo", p:18 },
+    { n:"Tapioca com salame e mussarela", p:13 },
+    { n:"Tapioca com peito de peru e mussarela", p:14 },
+    { n:"Tapioca com peito de peru", p:12 },
+    { n:"Tapioca com queijo cuia e peito de peru", p:15 },
+    { n:"Tapioca com queijo cuia", p:12 },
+  ]},
+  { id:"crepiocas", nome:"Crepiocas", itens:[
+    { n:"Crepioca com mussarela e presunto", p:13 },
+    { n:"Crepioca com salame e mussarela", p:14 },
+    { n:"Crepioca com queijo cuia", p:13 },
+    { n:"Crepioca com peito de peru", p:13 },
+    { n:"Crepioca com queijo cuia e peito de peru", p:16 },
+    { n:"Crepioca com peito de peru e mussarela", p:15 },
+    { n:"Crepioca com charque e mussarela", p:17 },
+  ]},
+  { id:"bebidas", nome:"Bebidas", itens:[
+    { n:"Café coado", p:4 },
+    { n:"Café com leite", p:4.5 },
+    { n:"Leite com achocolatado", p:6 },
+    { n:"Capuccino caseiro", p:8 },
+    { n:"Suco natural", p:6 },
+  ], aviso:true },
+  { id:"adicionais", nome:"Adicionais", itens:[
+    { n:"Ovo", p:3 },
+    { n:"Ovo cremoso (cream cheese)", p:6 },
+    { n:"Queijo mussarela", p:3 },
+    { n:"Queijo cuia", p:4 },
+    { n:"Presunto", p:2.5 },
+    { n:"Charque", p:4.5 },
+  ]},
+];
+
+const brl = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const palavra = n => n===1 ? "1 item" : n+" itens";
+
+document.getElementById("nav").innerHTML = CARDAPIO.map(c =>
+  `<li><a href="#${c.id}" data-id="${c.id}">${esc(c.curto||c.nome)}</a></li>`).join("");
+
+document.getElementById("cardapio").innerHTML = CARDAPIO.map(c => `
+  <section id="${c.id}" aria-labelledby="t-${c.id}">
+    <div class="sec__cab"><h2 id="t-${c.id}">${esc(c.nome)}</h2></div>
+    <ul class="itens">${c.itens.map(i => `
+      <li class="item">
+        <div class="item__linha">
+          <span class="item__nome">${esc(i.n)}${i.lactose?'<span class="tag">contém lactose</span>':''}</span>
+          <span class="item__pontos" aria-hidden="true"></span>
+          <span class="item__preco"><small>R$</small>${brl(i.p)}</span>
+        </div>
+        ${i.d?`<p class="item__desc">${esc(i.d)}</p>`:""}
+        ${i.escolha?`<p class="escolha">Escolha <b>${palavra(i.escolha)}</b>:</p>
+          <ul class="opcoes">${i.opcoes.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:""}
+      </li>`).join("")}
+    </ul>
+    ${c.aviso?`<div class="aviso">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f8ae43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8M9 2v3l-2 3v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8l-2-3V2"/><path d="M7 12h10"/></svg>
+      <div><strong>Temos leite zero lactose</strong><span>É só pedir na hora de fazer o pedido.</span></div>
+    </div>`:""}
+  </section>`).join("");
+
+/* Destaca a categoria visível na barra */
+const links = [...document.querySelectorAll(".nav a")];
+const marcar = id => links.forEach(a => {
+  const on = a.dataset.id === id;
+  a.setAttribute("aria-current", on);
+  if (on) a.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+});
+let atual = null;
+const obs = new IntersectionObserver(ents => {
+  ents.forEach(e => { if (e.isIntersecting && e.target.id !== atual){ atual = e.target.id; marcar(atual); } });
+}, { rootMargin:"-70px 0px -65% 0px" });
+document.querySelectorAll("main section").forEach(s => obs.observe(s));
+
+/* Tela de carregamento: some depois da animação do anel e do carregamento da página */
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const minimo = new Promise(r => setTimeout(r, reduz ? 300 : 1900));
+const pronto = new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r));
+Promise.all([minimo, pronto]).then(() => {
+  document.getElementById("loader").classList.add("sai");
+  document.body.classList.remove("carregando");
+});
+setTimeout(() => { document.getElementById("loader").classList.add("sai"); document.body.classList.remove("carregando"); }, 6000);
+</script>
+</body>
+</html>
