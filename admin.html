@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Editar cardápio · Flor do Café</title>
+<meta name="theme-color" content="#42240c">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{
+    --espresso:#2a0c00; --torra:#42240c; --creme:#fce4cc; --dourado:#f8ae43;
+    --papel:#fff7ee; --suave:#6b4a33; --linha:#efcfae; --erro:#a3200b; --erro-fundo:#fde8e3;
+    --display:"Young Serif", Georgia, serif;
+    --texto:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{background:var(--creme);color:var(--espresso);font:400 16px/1.5 var(--texto);-webkit-font-smoothing:antialiased;min-height:100vh}
+  img,svg{display:block}
+  button,input,select,textarea{font:inherit;color:inherit}
+  a{color:var(--espresso)}
+  :focus-visible{outline:3px solid var(--espresso);outline-offset:2px}
+  [hidden]{display:none !important}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:12px;border:0;
+    background:var(--espresso);color:var(--creme);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.sec{background:transparent;color:var(--espresso);border:1.5px solid var(--espresso)}
+  .btn.claro{background:var(--creme);color:var(--espresso)}
+  .btn.borda-clara{background:transparent;color:var(--creme);border:1.5px solid rgba(252,228,204,.6)}
+  .btn.peq{min-height:40px;padding:0 14px;font-size:.92rem;border-radius:10px}
+  .link{background:none;border:0;padding:8px 4px;text-decoration:underline;cursor:pointer;color:var(--suave);font-size:.92rem;min-height:44px}
+  .perigo,.btn.sec.perigo{color:var(--erro);border-color:var(--erro)}
+
+  /* Campos */
+  .campo{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .campo label,.rotulo{font-size:.85rem;font-weight:600;color:var(--suave)}
+  .campo label small{font-weight:400}
+  input[type=text],input[type=password],input:not([type]),textarea,select{width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--linha);background:#fff;font-size:16px}
+  textarea{resize:vertical;line-height:1.4}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--espresso);box-shadow:0 0 0 3px rgba(248,174,67,.45)}
+  [aria-invalid="true"]{border-color:var(--erro) !important;background:var(--erro-fundo)}
+  .msg-erro{font-size:.85rem;color:var(--erro);font-weight:600}
+  .dica{font-size:.85rem;color:var(--suave)}
+  .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:500;user-select:none}
+  .chk input{width:22px;height:22px;accent-color:var(--espresso);flex:none}
+
+  /* Topo */
+  .barra{position:sticky;top:0;z-index:20;background:var(--torra);color:var(--creme);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+  .barra__in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .barra img{width:42px;height:42px;border-radius:50%;flex:none}
+  .barra h1{font:400 1.2rem/1.15 var(--display)}
+  .barra p{font-size:.8rem;opacity:.8}
+  .barra .btn{margin-left:auto}
+
+  main{max-width:760px;margin:0 auto;padding:16px 12px 140px}
+  .painel{background:var(--papel);border-radius:18px;padding:16px}
+  .painel + .painel{margin-top:12px}
+  h2.sec{font:400 1.25rem/1.2 var(--display);margin:26px 4px 10px}
+  .avisos:not(:empty){margin-bottom:12px}
+  .nota-topo{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--dourado);border-radius:14px;padding:10px 14px;font-weight:600}
+
+  /* Categoria */
+  details.cat{background:var(--papel);border-radius:18px;margin-top:10px;overflow:hidden}
+  details.cat > summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:60px;cursor:pointer}
+  details.cat > summary::-webkit-details-marker{display:none}
+  .cat__nome{font:400 1.15rem/1.25 var(--display);overflow-wrap:anywhere}
+  .cat__qtd{margin-left:auto;font-size:.85rem;color:var(--suave);white-space:nowrap}
+  .cat__seta{width:20px;height:20px;flex:none;transition:transform .2s}
+  details[open] > summary .cat__seta{transform:rotate(180deg)}
+  .cat__erro{width:10px;height:10px;border-radius:50%;background:var(--erro);flex:none}
+  .cat__corpo{padding:4px 16px 16px;border-top:1px solid var(--linha)}
+  .cat__corpo > .campo{margin-top:12px}
+  .cat__acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--linha)}
+  .cat__acoes .perigo{margin-left:auto}
+
+  /* Item */
+  .itens{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .item{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:12px}
+  .item.esgotado{background:#f6efe8}
+  .item__barra{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 16px;margin-top:10px}
+  .item__barra .preco{width:112px}
+  .item__barra .chk{margin-top:24px}
+  .item__barra .mais{margin-top:24px;margin-left:auto}
+  .mais{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-weight:600;font-size:.92rem;min-height:44px;padding:0 4px}
+  .mais svg{width:16px;height:16px;transition:transform .2s}
+  .mais[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .item__det{display:flex;flex-direction:column;gap:12px;padding-top:10px;margin-top:4px;border-top:1px dashed var(--linha)}
+  .item__det .lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  .item__acoes{display:flex;flex-wrap:wrap;gap:8px}
+  .item__acoes .perigo{margin-left:auto}
+  .vazio{padding:14px;border:1.5px dashed var(--linha);border-radius:14px;color:var(--suave);text-align:center}
+  .add{width:100%;margin-top:10px;min-height:48px;border-radius:14px;border:1.5px dashed var(--suave);background:transparent;font-weight:600;cursor:pointer}
+  .add:hover{background:rgba(255,255,255,.5)}
+
+  /* Barra de publicar */
+  .publicar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--papel);border-top:1px solid var(--linha);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(42,12,0,.08)}
+  .publicar__in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .publicar p{flex:1;min-width:0;font-size:.9rem;font-weight:600;line-height:1.3}
+  .publicar p.ok{color:var(--suave);font-weight:500}
+  .publicar p.ruim{color:var(--erro)}
+
+  /* Aviso flutuante */
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:30;
+    width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:14px;
+    background:var(--espresso);color:var(--creme);padding:12px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(42,12,0,.3);
+    opacity:0;visibility:hidden;transition:opacity .2s, transform .2s, visibility .2s}
+  .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .toast button{background:none;border:0;color:var(--dourado);font-weight:700;cursor:pointer;min-height:36px;padding:0 4px;text-decoration:underline}
+
+  /* Conectar e telas de estado */
+  .tela{max-width:520px;margin:0 auto;padding:calc(32px + env(safe-area-inset-top)) 16px 48px}
+  .tela .logo{width:88px;height:88px;border-radius:50%;margin:0 auto 14px}
+  .tela h1{font:400 1.6rem/1.2 var(--display);text-align:center}
+  .tela > p{text-align:center;margin-top:8px;color:var(--suave)}
+  .passos{margin:22px 0 0;padding:16px 16px 16px 36px;background:var(--papel);border-radius:16px;display:flex;flex-direction:column;gap:10px}
+  .passos li{padding-left:4px}
+  .tela form{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .tela form .btn{width:100%}
+  .carregando{display:flex;flex-direction:column;align-items:center;gap:16px;padding:30vh 16px 0;color:var(--suave)}
+  .roda{width:34px;height:34px;border-radius:50%;border:3px solid var(--linha);border-top-color:var(--espresso);animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  @media (min-width:640px){
+    main{padding:20px 20px 140px}
+  }
+  @media (max-width:360px){
+    .barra .btn span{display:none}
+    .item__det .lado{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+    .roda{animation-duration:2.4s}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span><button type="button" hidden></button></div>
+
+<script>
+(() => {
+  /* ---------- Configuração ---------- */
+  const CFG = { dono:"Maykilovyz", repo:"flor-do-cafe-cardapio", arquivo:"cardapio.json", ramo:"main" };
+  // No computador de testes (localhost) o painel conversa com um GitHub simulado.
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = (LOCAL ? location.origin + "/__mock__/github" : "https://api.github.com")
+    + `/repos/${CFG.dono}/${CFG.repo}/contents/${CFG.arquivo}`;
+  const K_CHAVE = "flor-admin-chave", K_RASCUNHO = "flor-admin-rascunho";
+
+  const app = document.getElementById("app");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const local = {
+    ler(k){ try { return localStorage.getItem(k); } catch { return null; } },
+    gravar(k, v){ try { localStorage.setItem(k, v); return true; } catch { return false; } },
+    tirar(k){ try { localStorage.removeItem(k); } catch {} }
+  };
+
+  /* ---------- Estado ---------- */
+  let chave = local.ler(K_CHAVE);
+  let sha = null;          // versão publicada que estamos editando
+  let base = null;         // cópia do que está publicado
+  let dados = null;        // o que está sendo editado
+  let publicadoTxt = "";   // para saber se há alterações
+  let erros = {};          // "chave:campo" -> mensagem
+  const abertasCat = new Set(), abertosItem = new Set();
+  let seq = 0; const novaChave = () => "k" + (++seq);
+
+  /* ---------- Preço ---------- */
+  function lerPreco(txt){
+    const t = String(txt).replace(/r\$/i, "").replace(/\s/g, "");
+    if (!/^\d{1,4}([.,]\d{1,2})?$/.test(t)) return NaN;
+    return Math.round(parseFloat(t.replace(",", ".")) * 100) / 100;
+  }
+  const mostrarPreco = n => isFinite(n) && n !== null && n !== "" ? Number(n).toFixed(2).replace(".", ",") : "";
+
+  /* ---------- Conversão dos dados ---------- */
+  function normalizar(d){
+    const txt = v => typeof v === "string" ? v : (v == null ? "" : String(v));
+    return {
+      aviso: txt(d.aviso),
+      categorias: (Array.isArray(d.categorias) ? d.categorias : []).map(c => ({
+        _k: novaChave(), id: txt(c.id), nome: txt(c.nome), nota: txt(c.nota),
+        itens: (Array.isArray(c.itens) ? c.itens : []).map(i => ({
+          _k: novaChave(), nome: txt(i.nome),
+          // aceita tanto o arquivo publicado (preco, opcoes) quanto o rascunho do editor (precoTxt, opcoesTxt)
+          precoTxt: typeof i.precoTxt === "string" ? i.precoTxt
+            : typeof i.preco === "number" ? mostrarPreco(i.preco) : txt(i.preco),
+          descricao: txt(i.descricao),
+          escolha: Math.max(0, Math.min(5, parseInt(i.escolha) || 0)),
+          opcoesTxt: typeof i.opcoesTxt === "string" ? i.opcoesTxt
+            : Array.isArray(i.opcoes) ? i.opcoes.join(", ") : txt(i.opcoes),
+          lactose: !!i.lactose, esgotado: !!i.esgotado
+        }))
+      }))
+    };
+  }
+  const separar = t => t.split(",").map(s => s.trim()).filter(Boolean);
+  const comparavel = d => JSON.stringify(d, (k, v) => k === "_k" ? undefined : v);
+  const temMudanca = () => dados && comparavel(dados) !== publicadoTxt;
+
+  function idPara(nome, usados){
+    let b = nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "categoria";
+    let id = b, n = 2; while (usados.has(id)) id = b + "-" + n++;
+    usados.add(id); return id;
+  }
+  function exportar(){
+    const usados = new Set();
+    return {
+      aviso: dados.aviso.trim(),
+      atualizado: new Date().toISOString(),
+      categorias: dados.categorias.map(c => ({
+        id: c.id && !usados.has(c.id) ? (usados.add(c.id), c.id) : idPara(c.nome, usados),
+        nome: c.nome.trim(), nota: c.nota.trim(),
+        itens: c.itens.map(i => ({
+          nome: i.nome.trim(), preco: lerPreco(i.precoTxt), descricao: i.descricao.trim(),
+          escolha: i.escolha, opcoes: i.escolha > 0 ? separar(i.opcoesTxt) : [],
+          lactose: i.lactose, esgotado: i.esgotado
+        }))
+      }))
+    };
+  }
+
+  /* ---------- Validação ---------- */
+  function validar(){
+    erros = {};
+    dados.categorias.forEach(c => {
+      if (!c.nome.trim()) erros[c._k + ":nome"] = "Escreva o nome da categoria.";
+      c.itens.forEach(i => {
+        if (!i.nome.trim()) erros[i._k + ":nome"] = "Escreva o nome do item.";
+        if (!i.precoTxt.trim()) erros[i._k + ":precoTxt"] = "Coloque o preço.";
+        else if (!isFinite(lerPreco(i.precoTxt))) erros[i._k + ":precoTxt"] = "Use só números, como 4,50.";
+        if (i.escolha > 0 && separar(i.opcoesTxt).length < i.escolha)
+          erros[i._k + ":opcoesTxt"] = `Liste pelo menos ${i.escolha} ${i.escolha === 1 ? "opção" : "opções"}, separadas por vírgula.`;
+      });
+    });
+    return Object.keys(erros).length;
+  }
+
+  /* ---------- GitHub ---------- */
+  const b64 = {
+    cod(s){ const b = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin); },
+    dec(s){ return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0))); }
+  };
+  async function github(metodo, corpo){
+    let r;
+    try {
+      r = await fetch(API + (metodo === "GET" ? `?ref=${CFG.ramo}&t=${Date.now()}` : ""), {
+        method: metodo, cache: "no-store",
+        headers: { "Authorization": "Bearer " + chave, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+          ...(corpo ? { "Content-Type": "application/json" } : {}) },
+        body: corpo ? JSON.stringify(corpo) : undefined
+      });
+    } catch { const e = new Error("rede"); e.status = 0; throw e; }
+    let j = null; try { j = await r.json(); } catch {}
+    if (!r.ok) { const e = new Error(j?.message || String(r.status)); e.status = r.status; throw e; }
+    return j;
+  }
+
+  /* ---------- Rascunho ---------- */
+  let timerRascunho;
+  function guardarRascunho(){
+    clearTimeout(timerRascunho);
+    timerRascunho = setTimeout(() => {
+      if (temMudanca()) local.gravar(K_RASCUNHO, JSON.stringify({ sha, dados }));
+      else local.tirar(K_RASCUNHO);
+    }, 300);
+  }
+
+  /* ---------- Avisos ---------- */
+  const toastEl = document.getElementById("toast");
+  let timerToast;
+  function toast(msg, acao){
+    const [span, btn] = toastEl.children;
+    span.textContent = msg;
+    btn.hidden = !acao;
+    if (acao) { btn.textContent = acao.texto; btn.onclick = () => { esconderToast(); acao.fazer(); }; }
+    toastEl.classList.add("on");
+    clearTimeout(timerToast); timerToast = setTimeout(esconderToast, acao ? 7000 : 4500);
+  }
+  function esconderToast(){ toastEl.classList.remove("on"); }
+
+  /* ---------- Telas ---------- */
+  const SETA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+
+  function telaCarregando(msg){
+    document.title = "Editar cardápio · Flor do Café";
+    app.innerHTML = `<div class="carregando" role="status"><div class="roda" aria-hidden="true"></div><p>${esc(msg)}</p></div>`;
+  }
+
+  function telaConectar(erro){
+    sha = null; dados = null;
+    app.innerHTML = `
+      <main class="tela">
+        <img class="logo" src="assets/logo.webp" alt="Flor do Café">
+        <h1>Painel do cardápio</h1>
+        <p>Para editar o cardápio neste aparelho, conecte uma chave de acesso do GitHub. Isso é feito uma vez só.</p>
+        <ol class="passos">
+          <li>Abra a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">página de criar chave do GitHub</a>, entrando com a conta dona do cardápio.</li>
+          <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>${esc(CFG.repo)}</b>.</li>
+          <li>Em <b>Permissions</b>, adicione <b>Contents</b> com acesso <b>Read and write</b>.</li>
+          <li>Toque em <b>Generate token</b>, copie a chave e cole aqui embaixo.</li>
+        </ol>
+        <form id="f-conectar" novalidate>
+          <div class="campo">
+            <label for="chave">Chave de acesso</label>
+            <input id="chave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="chave-erro chave-dica">
+            <p class="msg-erro" id="chave-erro" ${erro ? "" : "hidden"}>${esc(erro || "")}</p>
+            <p class="dica" id="chave-dica">A chave fica guardada só neste aparelho.</p>
+          </div>
+          <button class="btn" type="submit">Conectar</button>
+        </form>
+      </main>`;
+    const f = document.getElementById("f-conectar"), campo = document.getElementById("chave"), msg = document.getElementById("chave-erro");
+    if (erro) campo.setAttribute("aria-invalid", "true");
+    campo.addEventListener("input", () => { msg.hidden = true; campo.removeAttribute("aria-invalid"); });
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const v = campo.value.trim();
+      if (!v) { msg.textContent = "Cole a chave de acesso para continuar."; msg.hidden = false; campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
+      chave = v;
+      const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Conectando…";
+      const ok = await abrir();
+      if (ok) local.gravar(K_CHAVE, chave);
+    });
+  }
+
+  function telaErro(titulo, texto){
+    app.innerHTML = `<main class="tela"><img class="logo" src="assets/logo.webp" alt="Flor do Café"><h1>${esc(titulo)}</h1><p>${esc(texto)}</p>
+      <form><button class="btn" type="button" id="de-novo">Tentar de novo</button></form></main>`;
+    document.getElementById("de-novo").onclick = abrir;
+  }
+
+  async function abrir(){
+    telaCarregando("Abrindo o cardápio…");
+    try {
+      const j = await github("GET");
+      sha = j.sha;
+      base = JSON.parse(b64.dec(j.content));
+      dados = normalizar(base);
+      publicadoTxt = comparavel(dados);
+      erros = {};
+      let recuperou = false;
+      try {
+        const r = JSON.parse(local.ler(K_RASCUNHO));
+        if (r && r.sha === sha && r.dados) {
+          const d = normalizar(r.dados);
+          if (comparavel(d) !== publicadoTxt) { dados = d; recuperou = true; }
+        } else if (r) local.tirar(K_RASCUNHO);
+      } catch {}
+      telaEditor();
+      if (recuperou) toast("Recuperamos alterações que ainda não foram publicadas.", { texto:"Descartar", fazer: descartar });
+      return true;
+    } catch (e) {
+      if (e.status === 401) { local.tirar(K_CHAVE); telaConectar("Essa chave não funciona. Ela pode ter expirado ou sido copiada pela metade. Gere outra e cole de novo."); }
+      else if (e.status === 403 || e.status === 404) { local.tirar(K_CHAVE); telaConectar(`Essa chave não tem acesso ao repositório ${CFG.repo}. Confira o passo 2.`); }
+      else if (e.status === 0) telaErro("Sem conexão", "Não foi possível falar com o GitHub. Confira a internet e tente de novo.");
+      else telaErro("Não foi possível abrir", "O GitHub respondeu com um erro (" + e.status + "). Tente de novo em alguns minutos.");
+      return false;
+    }
+  }
+
+  /* ---------- Editor ---------- */
+  const campoErro = (k, f) => erros[k + ":" + f];
+  function attrsErro(k, f){
+    const m = campoErro(k, f);
+    return m ? `aria-invalid="true" aria-describedby="e-${k}-${f}"` : "";
+  }
+  const msgErro = (k, f) => campoErro(k, f) ? `<p class="msg-erro" id="e-${k}-${f}">${esc(campoErro(k, f))}</p>` : "";
+  const catTemErro = c => Object.keys(erros).some(e => e.startsWith(c._k + ":") || c.itens.some(i => e.startsWith(i._k + ":")));
+  const itemTemErroOculto = i => ["descricao", "opcoesTxt"].some(f => campoErro(i._k, f));
+
+  function htmlItem(i, ci, ii, total){
+    const aberto = abertosItem.has(i._k) || itemTemErroOculto(i);
+    const ref = `data-c="${ci}" data-i="${ii}"`;
+    return `<li class="item${i.esgotado ? " esgotado" : ""}" data-k="${i._k}">
+      <div class="campo">
+        <label for="n-${i._k}">Nome</label>
+        <input id="n-${i._k}" type="text" value="${esc(i.nome)}" ${ref} data-f="nome" ${attrsErro(i._k, "nome")} autocomplete="off">
+        ${msgErro(i._k, "nome")}
+      </div>
+      <div class="item__barra">
+        <div class="campo preco">
+          <label for="p-${i._k}">Preço (R$)</label>
+          <input id="p-${i._k}" type="text" inputmode="decimal" value="${esc(i.precoTxt)}" ${ref} data-f="precoTxt" ${attrsErro(i._k, "precoTxt")} autocomplete="off" placeholder="0,00">
+          ${msgErro(i._k, "precoTxt")}
+        </div>
+        <label class="chk"><input type="checkbox" ${ref} data-f="esgotado" ${i.esgotado ? "checked" : ""}> Esgotado</label>
+        <button type="button" class="mais" data-acao="detalhes" ${ref} aria-expanded="${aberto}" aria-controls="d-${i._k}">Mais opções ${SETA}</button>
+      </div>
+      <div class="item__det" id="d-${i._k}" ${aberto ? "" : "hidden"}>
+        <div class="campo">
+          <label for="ds-${i._k}">Descrição <small>(opcional)</small></label>
+          <input id="ds-${i._k}" type="text" value="${esc(i.descricao)}" ${ref} data-f="descricao" placeholder="Ex.: Manteiga, mussarela, presunto e ovo." autocomplete="off">
+        </div>
+        <div class="lado">
+          <div class="campo">
+            <label for="es-${i._k}">Cliente escolhe</label>
+            <select id="es-${i._k}" ${ref} data-f="escolha">
+              ${[0,1,2,3,4,5].map(n => `<option value="${n}" ${i.escolha === n ? "selected" : ""}>${n === 0 ? "Nada" : n === 1 ? "1 opção" : n + " opções"}</option>`).join("")}
+            </select>
+          </div>
+          <label class="chk"><input type="checkbox" ${ref} data-f="lactose" ${i.lactose ? "checked" : ""}> Contém lactose</label>
+        </div>
+        <div class="campo" ${i.escolha > 0 ? "" : "hidden"} data-opcoes>
+          <label for="op-${i._k}">Opções para escolher</label>
+          <input id="op-${i._k}" type="text" value="${esc(i.opcoesTxt)}" ${ref} data-f="opcoesTxt" ${attrsErro(i._k, "opcoesTxt")} placeholder="Mussarela, presunto, ovo" autocomplete="off" aria-describedby="${campoErro(i._k, "opcoesTxt") ? `e-${i._k}-opcoesTxt ` : ""}h-${i._k}">
+          ${msgErro(i._k, "opcoesTxt")}
+          <p class="dica" id="h-${i._k}">Separe com vírgula.</p>
+        </div>
+        <div class="item__acoes">
+          <button type="button" class="btn sec peq" data-acao="item-sobe" ${ref} ${ii === 0 ? "disabled" : ""}>Subir</button>
+          <button type="button" class="btn sec peq" data-acao="item-desce" ${ref} ${ii === total - 1 ? "disabled" : ""}>Descer</button>
+          <button type="button" class="btn sec peq perigo" data-acao="item-exclui" ${ref}>Excluir item</button>
+        </div>
+      </div>
+    </li>`;
+  }
+
+  function htmlCategoria(c, ci, total){
+    const aberta = abertasCat.has(c._k) || catTemErro(c);
+    const n = c.itens.length;
+    return `<details class="cat" data-k="${c._k}" data-c="${ci}" ${aberta ? "open" : ""}>
+      <summary>
+        ${catTemErro(c) ? '<span class="cat__erro" title="Tem campos para corrigir"></span>' : ""}
+        <span class="cat__nome" data-nome-cat="${c._k}">${esc(c.nome.trim() || "Categoria sem nome")}</span>
+        <span class="cat__qtd">${n === 1 ? "1 item" : n + " itens"}</span>
+        <span class="cat__seta">${SETA}</span>
+      </summary>
+      <div class="cat__corpo">
+        <div class="campo">
+          <label for="cn-${c._k}">Nome da categoria</label>
+          <input id="cn-${c._k}" type="text" value="${esc(c.nome)}" data-c="${ci}" data-f="nome" ${attrsErro(c._k, "nome")} autocomplete="off">
+          ${msgErro(c._k, "nome")}
+        </div>
+        ${n ? `<ul class="itens">${c.itens.map((i, ii) => htmlItem(i, ci, ii, n)).join("")}</ul>`
+            : `<p class="vazio" style="margin-top:14px">Nenhum item ainda. Categorias vazias não aparecem no cardápio.</p>`}
+        <button type="button" class="add" data-acao="item-novo" data-c="${ci}">+ Adicionar item em ${esc(c.nome.trim() || "esta categoria")}</button>
+        <div class="campo">
+          <label for="cno-${c._k}">Recado no fim da lista <small>(opcional)</small></label>
+          <input id="cno-${c._k}" type="text" value="${esc(c.nota)}" data-c="${ci}" data-f="nota" placeholder="Ex.: Temos leite zero lactose." autocomplete="off">
+        </div>
+        <div class="cat__acoes">
+          <button type="button" class="btn sec peq" data-acao="cat-sobe" data-c="${ci}" ${ci === 0 ? "disabled" : ""}>Subir categoria</button>
+          <button type="button" class="btn sec peq" data-acao="cat-desce" data-c="${ci}" ${ci === total - 1 ? "disabled" : ""}>Descer categoria</button>
+          <button type="button" class="btn sec peq perigo" data-acao="cat-exclui" data-c="${ci}">Excluir categoria</button>
+        </div>
+      </div>
+    </details>`;
+  }
+
+  function telaEditor(){
+    app.innerHTML = `
+      <header class="barra"><div class="barra__in">
+        <img src="assets/logo.webp" alt="">
+        <div><h1>Editar cardápio</h1><p>Flor do Café</p></div>
+        <a class="btn borda-clara peq" href="./" target="_blank" rel="noopener" aria-label="Ver cardápio (abre em nova aba)">Ver <span>cardápio</span></a>
+      </div></header>
+      <main>
+        <section class="painel">
+          <div class="campo">
+            <label for="aviso">Recado no topo do cardápio <small>(opcional)</small></label>
+            <textarea id="aviso" rows="2" data-f="aviso" placeholder="Ex.: Hoje o cuscuz acabou mais cedo." aria-describedby="aviso-dica">${esc(dados.aviso)}</textarea>
+            <p class="dica" id="aviso-dica">Aparece numa faixa dourada no topo. Deixe em branco para esconder.</p>
+          </div>
+        </section>
+        <h2 class="sec">Categorias e itens</h2>
+        <div id="cats"></div>
+        <button type="button" class="add" data-acao="cat-nova">+ Adicionar categoria</button>
+        <p style="text-align:center;margin-top:28px"><button type="button" class="link" data-acao="desconectar">Desconectar este aparelho</button></p>
+      </main>
+      <div class="publicar"><div class="publicar__in">
+        <p id="status" aria-live="polite"></p>
+        <button type="button" class="btn sec peq" id="b-descartar" data-acao="descartar">Descartar</button>
+        <button type="button" class="btn" id="b-publicar" data-acao="publicar">Publicar</button>
+      </div></div>`;
+    desenharCategorias();
+    status();
+  }
+
+  function desenharCategorias(){
+    const el = document.getElementById("cats");
+    el.innerHTML = dados.categorias.length
+      ? dados.categorias.map((c, ci) => htmlCategoria(c, ci, dados.categorias.length)).join("")
+      : `<p class="vazio">Nenhuma categoria. Adicione a primeira abaixo.</p>`;
+  }
+
+  function status(msg, tipo){
+    const p = document.getElementById("status"); if (!p) return;
+    const mudou = temMudanca();
+    p.className = tipo || (mudou ? "" : "ok");
+    p.textContent = msg || (mudou ? "Há alterações não publicadas." : "Tudo publicado.");
+    document.getElementById("b-publicar").disabled = !mudou;
+    document.getElementById("b-descartar").hidden = !mudou;
+    document.title = (mudou ? "• " : "") + "Editar cardápio · Flor do Café";
+  }
+
+  function alvoDe(el){
+    const c = dados.categorias[+el.dataset.c];
+    if (el.dataset.i !== undefined) return [c.itens[+el.dataset.i], c];
+    if (el.dataset.c !== undefined) return [c, c];
+    return [dados, null];
+  }
+
+  function aoEditar(e){
+    const el = e.target, f = el.dataset && el.dataset.f;
+    if (!f || !dados) return;
+    const [alvo, cat] = alvoDe(el);
+    if (!alvo) return;
+    const antes = alvo[f];
+    if (el.type === "checkbox") alvo[f] = el.checked;
+    else if (f === "escolha") alvo[f] = parseInt(el.value) || 0;
+    else alvo[f] = el.value;
+    if (antes === alvo[f]) return;
+
+    // limpa o erro do campo assim que a pessoa mexe nele
+    if (alvo._k && erros[alvo._k + ":" + f]) {
+      delete erros[alvo._k + ":" + f];
+      el.removeAttribute("aria-invalid");
+      document.getElementById(`e-${alvo._k}-${f}`)?.remove();
+      if (f === "opcoesTxt") el.setAttribute("aria-describedby", "h-" + alvo._k);
+      else el.removeAttribute("aria-describedby");
+      if (cat && !catTemErro(cat)) document.querySelector(`details[data-k="${cat._k}"] .cat__erro`)?.remove();
+    }
+    if (f === "esgotado") el.closest(".item").classList.toggle("esgotado", el.checked);
+    if (f === "escolha") {
+      const box = el.closest(".item__det").querySelector("[data-opcoes]");
+      box.hidden = alvo.escolha === 0;
+      if (alvo.escolha > 0 && !alvo.opcoesTxt.trim()) box.querySelector("input").focus();
+      if (alvo.escolha === 0 && erros[alvo._k + ":opcoesTxt"]) { delete erros[alvo._k + ":opcoesTxt"]; }
+    }
+    if (f === "nome" && el.dataset.i === undefined && cat) {
+      const t = alvo.nome.trim() || "Categoria sem nome";
+      document.querySelector(`[data-nome-cat="${cat._k}"]`).textContent = t;
+      const add = el.closest(".cat__corpo").querySelector('[data-acao="item-novo"]');
+      if (add) add.textContent = "+ Adicionar item em " + (alvo.nome.trim() || "esta categoria");
+    }
+    status(); guardarRascunho();
+  }
+
+  function aoSairDoCampo(e){
+    const el = e.target;
+    if (el.dataset && el.dataset.f === "precoTxt") {
+      const p = lerPreco(el.value);
+      if (isFinite(p)) { const [alvo] = alvoDe(el); el.value = alvo.precoTxt = mostrarPreco(p); status(); guardarRascunho(); }
+    }
+  }
+
+  function lembrarAbertos(){
+    document.querySelectorAll("details.cat").forEach(d => d.open ? abertasCat.add(d.dataset.k) : abertasCat.delete(d.dataset.k));
+  }
+  function redesenhar(focoId){
+    lembrarAbertos();
+    desenharCategorias();
+    status(); guardarRascunho();
+    if (focoId) { const f = document.getElementById(focoId); if (f) { f.focus({ preventScroll:true }); f.scrollIntoView({ block:"center", behavior:"smooth" }); } }
+  }
+  const troca = (lista, a, b) => { [lista[a], lista[b]] = [lista[b], lista[a]]; };
+
+  function descartar(){
+    dados = normalizar(base); erros = {};
+    local.tirar(K_RASCUNHO);
+    lembrarAbertos(); desenharCategorias(); status();
+    const t = document.getElementById("aviso"); if (t) t.value = dados.aviso;
+    toast("Alterações descartadas. O editor voltou para o que está publicado.");
+  }
+
+  async function publicar(){
+    lembrarAbertos();
+    const n = validar();
+    if (n) {
+      desenharCategorias();
+      status(n === 1 ? "Corrija 1 campo para publicar." : `Corrija ${n} campos para publicar.`, "ruim");
+      const primeiro = document.querySelector('#cats [aria-invalid="true"]');
+      if (primeiro) { primeiro.focus({ preventScroll:true }); primeiro.scrollIntoView({ block:"center", behavior:"smooth" }); }
+      return;
+    }
+    const btn = document.getElementById("b-publicar");
+    btn.disabled = true; btn.textContent = "Publicando…";
+    status("Enviando para o site…", "ok");
+    const saida = exportar();
+    try {
+      const j = await github("PUT", {
+        message: "Atualiza cardápio pelo painel",
+        content: b64.cod(JSON.stringify(saida, null, 2) + "\n"),
+        sha, branch: CFG.ramo
+      });
+      sha = j.content.sha;
+      base = saida;
+      // recarrega o editor com o texto já limpo, mantendo o que estava aberto
+      const antigo = dados;
+      lembrarAbertos();
+      dados = normalizar(saida);
+      dados.categorias.forEach((c, ci) => { c._k = antigo.categorias[ci]._k; c.itens.forEach((i, ii) => { i._k = antigo.categorias[ci].itens[ii]._k; }); });
+      publicadoTxt = comparavel(dados);
+      desenharCategorias();
+      const av = document.getElementById("aviso"); if (av) av.value = dados.aviso;
+      local.tirar(K_RASCUNHO);
+      btn.textContent = "Publicar";
+      status();
+      toast("Publicado. O cardápio do site muda em cerca de 1 minuto.");
+    } catch (e) {
+      btn.textContent = "Publicar"; btn.disabled = false;
+      if (e.status === 409 || e.status === 422) {
+        status("O cardápio foi alterado em outro aparelho.", "ruim");
+        toast("Alguém publicou outra versão. Recarregue para ver a mais nova; o que você mudou aqui será perdido.", { texto:"Recarregar", fazer: () => { local.tirar(K_RASCUNHO); abrir(); } });
+      } else if (e.status === 401) {
+        status("A chave deste aparelho não funciona mais.", "ruim");
+        toast("A chave expirou ou foi apagada. Conecte uma nova; suas alterações ficam guardadas.", { texto:"Trocar chave", fazer: () => { local.tirar(K_CHAVE); telaConectar(); } });
+      } else if (e.status === 403 || e.status === 404) {
+        status("Esta chave não pode salvar no cardápio.", "ruim");
+        toast("A chave precisa de Contents com Read and write no repositório " + CFG.repo + ".", { texto:"Trocar chave", fazer: () => { local.tirar(K_CHAVE); telaConectar(); } });
+      } else if (e.status === 0) {
+        status("Sem conexão. Suas alterações continuam aqui.", "ruim");
+        toast("Não foi possível enviar. Confira a internet e toque em Publicar de novo.");
+      } else {
+        status("O GitHub recusou a publicação (" + e.status + ").", "ruim");
+        toast("Tente publicar de novo em alguns minutos.");
+      }
+    }
+  }
+
+  function aoClicar(e){
+    const b = e.target.closest("[data-acao]"); if (!b || !dados && b.dataset.acao !== "desconectar") return;
+    const ci = +b.dataset.c, ii = +b.dataset.i;
+    const cat = dados && dados.categorias[ci];
+    switch (b.dataset.acao) {
+      case "detalhes": {
+        const item = cat.itens[ii], det = document.getElementById("d-" + item._k);
+        const abrir = det.hidden;
+        det.hidden = !abrir; b.setAttribute("aria-expanded", abrir);
+        abrir ? abertosItem.add(item._k) : abertosItem.delete(item._k);
+        break;
+      }
+      case "item-novo": {
+        const k = novaChave();
+        cat.itens.push({ _k:k, nome:"", precoTxt:"", descricao:"", escolha:0, opcoesTxt:"", lactose:false, esgotado:false });
+        abertasCat.add(cat._k);
+        redesenhar("n-" + k);
+        break;
+      }
+      case "item-sobe": if (ii > 0) { troca(cat.itens, ii, ii - 1); redesenhar(); focarAcao(cat.itens[ii - 1], "item-sobe"); } break;
+      case "item-desce": if (ii < cat.itens.length - 1) { troca(cat.itens, ii, ii + 1); redesenhar(); focarAcao(cat.itens[ii + 1], "item-desce"); } break;
+      case "item-exclui": {
+        const [item] = cat.itens.splice(ii, 1);
+        Object.keys(erros).forEach(k => k.startsWith(item._k + ":") && delete erros[k]);
+        redesenhar();
+        toast(`"${item.nome.trim() || "Item sem nome"}" foi excluído.`, { texto:"Desfazer", fazer: () => {
+          const c = dados.categorias.find(x => x._k === cat._k); if (!c) return;
+          c.itens.splice(Math.min(ii, c.itens.length), 0, item); abertasCat.add(c._k); redesenhar("n-" + item._k);
+        }});
+        break;
+      }
+      case "cat-nova": {
+        const k = novaChave();
+        dados.categorias.push({ _k:k, id:"", nome:"", nota:"", itens:[] });
+        abertasCat.add(k);
+        redesenhar("cn-" + k);
+        break;
+      }
+      case "cat-sobe": if (ci > 0) { lembrarAbertos(); troca(dados.categorias, ci, ci - 1); redesenhar(); focarCat(dados.categorias[ci - 1], "cat-sobe"); } break;
+      case "cat-desce": if (ci < dados.categorias.length - 1) { lembrarAbertos(); troca(dados.categorias, ci, ci + 1); redesenhar(); focarCat(dados.categorias[ci + 1], "cat-desce"); } break;
+      case "cat-exclui": {
+        const n = cat.itens.length;
+        const nome = cat.nome.trim() || "sem nome";
+        if (!confirm(n ? `Excluir a categoria "${nome}" e os ${n} itens dela?` : `Excluir a categoria "${nome}"?`)) return;
+        dados.categorias.splice(ci, 1);
+        redesenhar();
+        toast(`Categoria "${nome}" excluída.`, { texto:"Desfazer", fazer: () => {
+          dados.categorias.splice(Math.min(ci, dados.categorias.length), 0, cat); abertasCat.add(cat._k); redesenhar("cn-" + cat._k);
+        }});
+        break;
+      }
+      case "descartar":
+        if (confirm("Descartar todas as alterações que ainda não foram publicadas?")) descartar();
+        break;
+      case "publicar": publicar(); break;
+      case "desconectar":
+        if (temMudanca() && !confirm("Há alterações não publicadas. Desconectar mesmo assim? Elas ficam guardadas neste aparelho.")) return;
+        if (!temMudanca() && !confirm("Desconectar este aparelho? Para editar de novo será preciso colar a chave.")) return;
+        local.tirar(K_CHAVE); chave = null; telaConectar();
+        break;
+    }
+  }
+  function focarAcao(item, acao){
+    const b = document.querySelector(`li[data-k="${item._k}"] [data-acao="${acao}"]`);
+    const alvo = b && !b.disabled ? b : document.querySelector(`li[data-k="${item._k}"] .mais`);
+    alvo?.focus({ preventScroll:true }); alvo?.scrollIntoView({ block:"center", behavior:"smooth" });
+  }
+  function focarCat(cat, acao){
+    const b = document.querySelector(`details[data-k="${cat._k}"] [data-acao="${acao}"]`);
+    const alvo = b && !b.disabled ? b : document.querySelector(`details[data-k="${cat._k}"] summary`);
+    alvo?.focus({ preventScroll:true }); alvo?.scrollIntoView({ block:"center", behavior:"smooth" });
+  }
+
+  app.addEventListener("input", aoEditar);
+  app.addEventListener("change", aoEditar);
+  app.addEventListener("focusout", aoSairDoCampo);
+  document.addEventListener("click", aoClicar);
+  app.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.matches?.("input[type=text]") && e.target.dataset.f) e.preventDefault();
+  });
+  addEventListener("beforeunload", e => { if (temMudanca()) { e.preventDefault(); e.returnValue = ""; } });
+
+  chave ? abrir() : telaConectar();
+})();
+</script>
+</body>
+</html>

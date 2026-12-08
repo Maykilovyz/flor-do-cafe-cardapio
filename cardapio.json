@@ -1,0 +1,490 @@
+{
+  "aviso": "",
+  "categorias": [
+    {
+      "id": "paes",
+      "nome": "Pães",
+      "nota": "",
+      "itens": [
+        {
+          "nome": "Pão com manteiga",
+          "preco": 4.5,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com mussarela",
+          "preco": 6,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com ovo",
+          "preco": 6,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão misto",
+          "preco": 8,
+          "descricao": "",
+          "escolha": 2,
+          "opcoes": [
+            "Manteiga",
+            "Mussarela",
+            "Presunto",
+            "Ovo"
+          ],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão tudão",
+          "preco": 10,
+          "descricao": "Manteiga, mussarela, presunto e ovo.",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com queijo cuia",
+          "preco": 9,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com peito de peru e queijo cuia",
+          "preco": 12,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com queijo cuia e salame",
+          "preco": 12,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com salame e mussarela",
+          "preco": 11,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Pão com peito de peru e mussarela",
+          "preco": 11,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    },
+    {
+      "id": "cuscuz",
+      "nome": "Cuscuz",
+      "nota": "",
+      "itens": [
+        {
+          "nome": "Cuscuz doce",
+          "preco": 12,
+          "descricao": "Com leite de coco.",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": true,
+          "esgotado": false
+        },
+        {
+          "nome": "Cuscuz salgado",
+          "preco": 12,
+          "descricao": "",
+          "escolha": 1,
+          "opcoes": [
+            "Mussarela",
+            "Ovo",
+            "Calabresa",
+            "Charque",
+            "Bacon"
+          ],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Cuscuz misto",
+          "preco": 14,
+          "descricao": "",
+          "escolha": 2,
+          "opcoes": [
+            "Mussarela",
+            "Ovo",
+            "Calabresa",
+            "Charque",
+            "Bacon"
+          ],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Cuscuz tudão",
+          "preco": 16,
+          "descricao": "",
+          "escolha": 3,
+          "opcoes": [
+            "Mussarela",
+            "Ovo",
+            "Calabresa",
+            "Charque",
+            "Bacon"
+          ],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    },
+    {
+      "id": "tapiocas",
+      "nome": "Tapiocas",
+      "nota": "",
+      "itens": [
+        {
+          "nome": "Tapioca com manteiga",
+          "preco": 6,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca molhada",
+          "preco": 10,
+          "descricao": "Leite de coco, leite condensado e coco ralado.",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": true,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca salgada",
+          "preco": 9,
+          "descricao": "",
+          "escolha": 1,
+          "opcoes": [
+            "Mussarela",
+            "Presunto",
+            "Ovo"
+          ],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca mista",
+          "preco": 12,
+          "descricao": "",
+          "escolha": 2,
+          "opcoes": [
+            "Mussarela",
+            "Presunto",
+            "Ovo"
+          ],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca tudão",
+          "preco": 14,
+          "descricao": "Mussarela, presunto e ovo.",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    },
+    {
+      "id": "tapiocas-gourmet",
+      "nome": "Tapiocas gourmet",
+      "nota": "",
+      "itens": [
+        {
+          "nome": "Tapioca com charque",
+          "preco": 14,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com charque e mussarela",
+          "preco": 16,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com charque, mussarela e ovo",
+          "preco": 18,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com salame e mussarela",
+          "preco": 13,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com peito de peru e mussarela",
+          "preco": 14,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com peito de peru",
+          "preco": 12,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com queijo cuia e peito de peru",
+          "preco": 15,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Tapioca com queijo cuia",
+          "preco": 12,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    },
+    {
+      "id": "crepiocas",
+      "nome": "Crepiocas",
+      "nota": "",
+      "itens": [
+        {
+          "nome": "Crepioca com mussarela e presunto",
+          "preco": 13,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Crepioca com salame e mussarela",
+          "preco": 14,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Crepioca com queijo cuia",
+          "preco": 13,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Crepioca com peito de peru",
+          "preco": 13,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Crepioca com queijo cuia e peito de peru",
+          "preco": 16,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Crepioca com peito de peru e mussarela",
+          "preco": 15,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Crepioca com charque e mussarela",
+          "preco": 17,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "nota": "Temos leite zero lactose. É só pedir.",
+      "itens": [
+        {
+          "nome": "Café coado",
+          "preco": 4,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Café com leite",
+          "preco": 4.5,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Leite com achocolatado",
+          "preco": 6,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Capuccino caseiro",
+          "preco": 8,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Suco natural",
+          "preco": 6,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    },
+    {
+      "id": "adicionais",
+      "nome": "Adicionais",
+      "nota": "",
+      "itens": [
+        {
+          "nome": "Ovo",
+          "preco": 3,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Ovo cremoso (cream cheese)",
+          "preco": 6,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Queijo mussarela",
+          "preco": 3,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Queijo cuia",
+          "preco": 4,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Presunto",
+          "preco": 2.5,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        },
+        {
+          "nome": "Charque",
+          "preco": 4.5,
+          "descricao": "",
+          "escolha": 0,
+          "opcoes": [],
+          "lactose": false,
+          "esgotado": false
+        }
+      ]
+    }
+  ]
+}

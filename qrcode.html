@@ -6,7 +6,7 @@
 <title>QR Code do Cardápio</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{--espresso:#2a0c00;--torra:#42240c;--creme:#fce4cc;--dourado:#f8ae43}
@@ -16,14 +16,14 @@
   label{display:block;font-weight:600;margin-bottom:6px}
   .linha{display:flex;gap:8px}
   input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid #d9bfa3;border-radius:10px;font:inherit}
-  button{padding:10px 16px;border:0;border-radius:10px;background:var(--espresso);color:var(--creme);font:600 1rem inherit;cursor:pointer}
+  button{padding:10px 16px;border:0;border-radius:10px;background:var(--espresso);color:var(--creme);font:600 1rem/1.2 "Figtree",system-ui,sans-serif;cursor:pointer;min-height:44px}
   .dica{font-size:.85rem;color:#6b4a33;margin-top:6px}
-  .cartao{width:340px;margin:0 auto;background:var(--torra);border-radius:22px;padding:28px 24px 24px;text-align:center;color:var(--creme)}
+  .cartao{width:100%;max-width:340px;margin:0 auto;background:var(--torra);border-radius:22px;padding:28px 24px 24px;text-align:center;color:var(--creme)}
   .cartao img.logo{width:110px;height:110px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 0 4px var(--dourado)}
-  .cartao h1{font:italic 600 1.8rem/1.1 "Fraunces",serif}
+  .cartao h1{font:400 1.8rem/1.1 "Young Serif",Georgia,serif}
   .cartao p{color:#e8cfb3;margin:4px 0 18px}
   #qr{background:var(--creme);padding:16px;border-radius:14px;display:inline-block}
-  #qr img,#qr canvas{display:block;width:220px;height:220px}
+  #qr img,#qr canvas{display:block;width:min(220px,60vw);height:auto;aspect-ratio:1/1}
   .rodape{margin-top:14px;font-size:.85rem;color:var(--dourado)}
   @media print{body{background:#fff;padding:0}.ctrl{display:none}.cartao{-webkit-print-color-adjust:exact;print-color-adjust:exact;margin-top:20mm}}
 </style>
