@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>QR Code do Cardápio</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-  :root{--espresso:#2a0c00;--torra:#42240c;--creme:#fce4cc;--dourado:#f8ae43}
+  :root{--espresso:#2a0c00;--torra:#42240c;--creme:#fce4cc;--dourado:#f8ae43;color-scheme:only light}
+  @media (prefers-color-scheme:dark){:root{color-scheme:only light}body{background:#efe6dc;color:#2a0c00}}
   *{box-sizing:border-box;margin:0}
   body{font:16px/1.5 "Figtree",system-ui,sans-serif;background:#efe6dc;color:var(--espresso);padding:24px 16px}
   .ctrl{max-width:420px;margin:0 auto 24px}

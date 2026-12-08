@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <title>Flor do Café · Cardápio</title>
 <meta name="description" content="Cardápio da Flor do Café: pães, cuscuz, tapiocas, crepiocas e bebidas.">
 <meta name="theme-color" content="#42240c">
@@ -27,10 +27,16 @@
     --display:"Young Serif", Georgia, "Times New Roman", serif;
     --texto:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --nav-h:64px;
+    color-scheme:only light; /* impede o celular de escurecer o site à força */
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html{background:var(--creme);-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{background:var(--creme);color:var(--espresso);font:400 17px/1.5 var(--texto);-webkit-font-smoothing:antialiased;min-height:100vh}
+  /* Ao puxar a página além do topo, aparece marrom (continua o topo); além do fim, creme */
+  body::before{content:"";position:fixed;left:0;right:0;top:0;height:50vh;background:var(--torra);z-index:-1;pointer-events:none}
+  #pagina{position:relative}
+  #pagina::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:100vh;background:var(--torra);pointer-events:none}
+  html.elastico,html.elastico body{overscroll-behavior-y:none}
   body.carregando{overflow:hidden}
   img,svg{display:block}
   button{font:inherit;color:inherit}
@@ -62,11 +68,13 @@
   .aviso p{background:var(--dourado);color:var(--espresso);border-radius:16px;padding:12px 16px;font-weight:600;text-align:center;line-height:1.4}
 
   /* ---------- Categorias ---------- */
-  .nav{position:sticky;top:0;z-index:10;background:rgba(252,228,204,.96);border-bottom:1px solid transparent;transition:border-color .2s}
+  /* Barra fosca: o conteúdo passa por baixo desfocado e some num degradê suave */
+  .nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top)}
+  .nav::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;background:rgba(252,228,204,.97)}
   @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .nav{background:rgba(252,228,204,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .nav::before{background:rgba(252,228,204,.7);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px)}
+    .nav.fixo::before{bottom:-22px;-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
   }
-  .nav.fixo{border-color:#efcfae}
   .nav ul{position:relative;list-style:none;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:0 auto;
     scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   .nav ul.fim{-webkit-mask-image:none;mask-image:none}
@@ -104,6 +112,12 @@
   footer{text-align:center;padding:28px 16px calc(32px + env(safe-area-inset-bottom));color:var(--suave);font-size:.88rem}
   footer p + p{margin-top:2px}
 
+  /* Celular no tema escuro: mantém as mesmas cores claras.
+     Alguns navegadores (ex.: Samsung Internet) só deixam de escurecer o site quando ele declara este bloco. */
+  @media (prefers-color-scheme:dark){
+    :root{--espresso:#2a0c00;--torra:#42240c;--creme:#fce4cc;--dourado:#f8ae43;--papel:#fff7ee;--suave:#6b4a33;--linha:#f0dcc6;--lactose:#fde1bb;color-scheme:only light}
+    html,body{background:#fce4cc;color:#2a0c00}
+  }
   @media (min-width:720px){
     .nav ul{max-width:960px;flex-wrap:wrap;justify-content:center;overflow:visible;-webkit-mask-image:none;mask-image:none}
     .cat{padding:24px 28px 10px}
@@ -139,6 +153,7 @@
   <p>Passando o café…</p>
 </div>
 
+<div id="pagina">
 <header class="topo">
   <h1><img src="assets/logo.webp" alt="Flor do Café" width="640" height="640"><span>Cardápio</span></h1>
 </header>
@@ -155,6 +170,7 @@
   <p>Preços em reais.</p>
   <p id="atualizado"></p>
 </footer>
+</div>
 
 <script>
 (() => {
@@ -287,6 +303,70 @@
     if (inicial && $(inicial)?.classList.contains("cat")) { $(inicial).scrollIntoView(); marcar(inicial); }
     else calcular();
   }
+
+  /* ---------- Efeito elástico ----------
+     iPhone e iPad já fazem isso sozinhos. Nos outros celulares, a página
+     estica com resistência ao ser puxada além do topo ou do fim e volta com mola. */
+  function ligarElastico(){
+    const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const toque = navigator.maxTouchPoints > 0 || "ontouchstart" in window;
+    if (apple || !toque) return;
+    document.documentElement.classList.add("elastico");
+
+    const pagina = $("pagina");
+    const embaixo = [$("cardapio"), document.querySelector("footer")];
+    const MOLA = "transform .55s cubic-bezier(.22,1,.36,1)";
+    let y0 = 0, x0 = 0, yAnt = 0, base = 0, modo = null, decidido = false, deLado = false;
+
+    const resistencia = d => (1 - 1 / (d * 0.55 / innerHeight + 1)) * innerHeight;
+    const noTopo = () => scrollY <= 0;
+    const noFim = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 1;
+
+    function mover(px, comMola){
+      const alvos = modo === "fundo" ? embaixo : [pagina];
+      for (const el of alvos) {
+        el.style.transition = comMola ? MOLA : "none";
+        el.style.transform = px ? `translate3d(0,${Math.round(px)}px,0)` : "";
+      }
+    }
+    function soltar(){
+      if (!modo) return;
+      mover(0, !reduz);
+      modo = null;
+    }
+
+    addEventListener("touchstart", e => {
+      if (e.touches.length !== 1 || $("loader")) { deLado = true; return; }
+      const t = e.touches[0];
+      y0 = yAnt = t.clientY; x0 = t.clientX;
+      decidido = deLado = false; modo = null;
+    }, { passive:true });
+
+    addEventListener("touchmove", e => {
+      if (e.touches.length !== 1 || deLado) return;
+      const t = e.touches[0], y = t.clientY;
+      if (!decidido) {
+        const dx = Math.abs(t.clientX - x0), dy = Math.abs(y - y0);
+        if (dx < 6 && dy < 6) return;
+        decidido = true;
+        if (dx > dy) { deLado = true; return; }   // gesto de lado (ex.: barra de categorias)
+      }
+      if (!modo) {
+        if (y > yAnt && noTopo()) { modo = "topo"; base = yAnt; }
+        else if (y < yAnt && noFim()) { modo = "fundo"; base = yAnt; }
+      }
+      yAnt = y;
+      if (!modo) return;
+      const d = modo === "topo" ? y - base : base - y;
+      if (d <= 0) { mover(0, false); modo = null; return; }  // voltou: rolagem normal
+      if (e.cancelable) e.preventDefault();
+      mover((modo === "topo" ? 1 : -1) * resistencia(d), false);
+    }, { passive:false });
+
+    addEventListener("touchend", soltar, { passive:true });
+    addEventListener("touchcancel", soltar, { passive:true });
+  }
+  ligarElastico();
 
   /* ---------- Abertura ---------- */
   const jaViu = (() => { try { return sessionStorage.getItem("flor-viu") === "1"; } catch { return false; } })();
