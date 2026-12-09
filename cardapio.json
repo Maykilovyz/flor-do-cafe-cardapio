@@ -1,6 +1,6 @@
 {
   "aviso": "",
-  "atualizado": "2026-12-09T13:54:40.150Z",
+  "atualizado": "2026-12-09T15:32:20.493Z",
   "categorias": [
     {
       "id": "paes",
@@ -40,7 +40,6 @@
           "descricao": "",
           "escolha": 2,
           "opcoes": [
-            "Manteiga",
             "Mussarela",
             "Presunto",
             "Ovo"
@@ -468,7 +467,7 @@
           "esgotado": false
         },
         {
-          "nome": "Ovo cremoso (cream cheese)",
+          "nome": "Ovo cremoso (creme de leite)",
           "preco": 8.4,
           "descricao": "",
           "escolha": 0,
