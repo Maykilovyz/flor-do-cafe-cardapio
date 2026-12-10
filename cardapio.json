@@ -1,6 +1,6 @@
 {
   "aviso": "",
-  "atualizado": "2026-12-09T15:32:20.493Z",
+  "atualizado": "2026-12-10T11:57:17.625Z",
   "categorias": [
     {
       "id": "paes",
@@ -9,7 +9,7 @@
       "itens": [
         {
           "nome": "Pão com manteiga",
-          "preco": 5.5,
+          "preco": 4.5,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -18,7 +18,7 @@
         },
         {
           "nome": "Pão com mussarela",
-          "preco": 8.2,
+          "preco": 6,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -27,7 +27,7 @@
         },
         {
           "nome": "Pão com ovo",
-          "preco": 8.6,
+          "preco": 6,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -36,7 +36,7 @@
         },
         {
           "nome": "Pão misto",
-          "preco": 11.2,
+          "preco": 8,
           "descricao": "",
           "escolha": 2,
           "opcoes": [
@@ -49,7 +49,7 @@
         },
         {
           "nome": "Pão tudão",
-          "preco": 14,
+          "preco": 10,
           "descricao": "Manteiga, mussarela, presunto e ovo.",
           "escolha": 0,
           "opcoes": [],
@@ -58,7 +58,7 @@
         },
         {
           "nome": "Pão com queijo cuia",
-          "preco": 12.5,
+          "preco": 9,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -67,7 +67,7 @@
         },
         {
           "nome": "Pão com peito de peru e queijo cuia",
-          "preco": 12.5,
+          "preco": 12,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -76,7 +76,7 @@
         },
         {
           "nome": "Pão com queijo cuia e salame",
-          "preco": 16.6,
+          "preco": 12,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -85,7 +85,7 @@
         },
         {
           "nome": "Pão com salame e mussarela",
-          "preco": 15.5,
+          "preco": 11,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -94,7 +94,7 @@
         },
         {
           "nome": "Pão com peito de peru e mussarela",
-          "preco": 15.5,
+          "preco": 11,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -110,7 +110,7 @@
       "itens": [
         {
           "nome": "Cuscuz doce",
-          "preco": 16.8,
+          "preco": 12,
           "descricao": "Com leite de coco.",
           "escolha": 0,
           "opcoes": [],
@@ -119,7 +119,7 @@
         },
         {
           "nome": "Cuscuz salgado",
-          "preco": 16.5,
+          "preco": 12,
           "descricao": "",
           "escolha": 1,
           "opcoes": [
@@ -134,7 +134,7 @@
         },
         {
           "nome": "Cuscuz misto",
-          "preco": 19.5,
+          "preco": 14,
           "descricao": "",
           "escolha": 2,
           "opcoes": [
@@ -149,7 +149,7 @@
         },
         {
           "nome": "Cuscuz tudão",
-          "preco": 22.4,
+          "preco": 16,
           "descricao": "",
           "escolha": 3,
           "opcoes": [
@@ -171,7 +171,7 @@
       "itens": [
         {
           "nome": "Tapioca com manteiga",
-          "preco": 8.4,
+          "preco": 6,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -180,7 +180,7 @@
         },
         {
           "nome": "Tapioca molhada",
-          "preco": 14,
+          "preco": 10,
           "descricao": "Leite de coco, leite condensado e coco ralado.",
           "escolha": 0,
           "opcoes": [],
@@ -189,7 +189,7 @@
         },
         {
           "nome": "Tapioca salgada",
-          "preco": 12.6,
+          "preco": 9,
           "descricao": "",
           "escolha": 1,
           "opcoes": [
@@ -202,7 +202,7 @@
         },
         {
           "nome": "Tapioca mista",
-          "preco": 16.8,
+          "preco": 12,
           "descricao": "",
           "escolha": 2,
           "opcoes": [
@@ -215,7 +215,7 @@
         },
         {
           "nome": "Tapioca tudão",
-          "preco": 19.6,
+          "preco": 14,
           "descricao": "Mussarela, presunto e ovo.",
           "escolha": 0,
           "opcoes": [],
@@ -231,7 +231,7 @@
       "itens": [
         {
           "nome": "Tapioca com charque",
-          "preco": 19.6,
+          "preco": 14,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -240,7 +240,7 @@
         },
         {
           "nome": "Tapioca com charque e mussarela",
-          "preco": 22.4,
+          "preco": 16,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -249,7 +249,7 @@
         },
         {
           "nome": "Tapioca com charque, mussarela e ovo",
-          "preco": 25.2,
+          "preco": 18,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -258,7 +258,7 @@
         },
         {
           "nome": "Tapioca com salame e mussarela",
-          "preco": 18.2,
+          "preco": 13,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -267,7 +267,7 @@
         },
         {
           "nome": "Tapioca com peito de peru e mussarela",
-          "preco": 19.6,
+          "preco": 14,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -276,7 +276,7 @@
         },
         {
           "nome": "Tapioca com peito de peru",
-          "preco": 16.8,
+          "preco": 12,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -285,7 +285,7 @@
         },
         {
           "nome": "Tapioca com queijo cuia e peito de peru",
-          "preco": 21,
+          "preco": 15,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -294,7 +294,7 @@
         },
         {
           "nome": "Tapioca com queijo cuia",
-          "preco": 16.8,
+          "preco": 12,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -310,7 +310,7 @@
       "itens": [
         {
           "nome": "Crepioca com mussarela e presunto",
-          "preco": 18.2,
+          "preco": 13,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -319,7 +319,7 @@
         },
         {
           "nome": "Crepioca com salame e mussarela",
-          "preco": 19.6,
+          "preco": 14,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -328,7 +328,7 @@
         },
         {
           "nome": "Crepioca com queijo cuia",
-          "preco": 18.2,
+          "preco": 13,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -337,7 +337,7 @@
         },
         {
           "nome": "Crepioca com peito de peru",
-          "preco": 18.2,
+          "preco": 13,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -346,7 +346,7 @@
         },
         {
           "nome": "Crepioca com queijo cuia e peito de peru",
-          "preco": 22.4,
+          "preco": 16,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -355,7 +355,7 @@
         },
         {
           "nome": "Crepioca com peito de peru e mussarela",
-          "preco": 21,
+          "preco": 15,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -364,7 +364,7 @@
         },
         {
           "nome": "Crepioca com charque e mussarela",
-          "preco": 23.8,
+          "preco": 17,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -380,7 +380,7 @@
       "itens": [
         {
           "nome": "Café coado",
-          "preco": 5.6,
+          "preco": 4,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -389,7 +389,7 @@
         },
         {
           "nome": "Café com leite",
-          "preco": 6.3,
+          "preco": 4.5,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -398,7 +398,7 @@
         },
         {
           "nome": "Leite com achocolatado",
-          "preco": 8.4,
+          "preco": 6,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -407,7 +407,7 @@
         },
         {
           "nome": "Capuccino caseiro",
-          "preco": 11.2,
+          "preco": 8,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -416,7 +416,7 @@
         },
         {
           "nome": "Suco natural",
-          "preco": 11.2,
+          "preco": 8,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -425,7 +425,7 @@
         },
         {
           "nome": "Vitamina de banana",
-          "preco": 11.2,
+          "preco": 8,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -434,7 +434,7 @@
         },
         {
           "nome": "Vitamina de mamão com banana",
-          "preco": 14,
+          "preco": 10,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -443,7 +443,7 @@
         },
         {
           "nome": "Vitamina de abacate",
-          "preco": 18.2,
+          "preco": 1,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -459,7 +459,7 @@
       "itens": [
         {
           "nome": "Ovo",
-          "preco": 4.2,
+          "preco": 3,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -468,7 +468,7 @@
         },
         {
           "nome": "Ovo cremoso (creme de leite)",
-          "preco": 8.4,
+          "preco": 6,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -477,7 +477,7 @@
         },
         {
           "nome": "Queijo mussarela",
-          "preco": 4.2,
+          "preco": 3,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -486,7 +486,7 @@
         },
         {
           "nome": "Queijo cuia",
-          "preco": 5.6,
+          "preco": 4,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -495,7 +495,7 @@
         },
         {
           "nome": "Presunto",
-          "preco": 3.5,
+          "preco": 2.5,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
@@ -504,7 +504,7 @@
         },
         {
           "nome": "Charque",
-          "preco": 6.3,
+          "preco": 4.5,
           "descricao": "",
           "escolha": 0,
           "opcoes": [],
